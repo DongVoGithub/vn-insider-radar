@@ -17,7 +17,7 @@ export default function App() {
   });
 
   useEffect(() => {
-    fetch('./data/dashboard_data.json')
+    fetch(`./data/dashboard_data.json?t=${Date.now()}`, { cache: 'no-store' })
       .then((res) => {
         if (!res.ok) throw new Error('Không thể tải file dashboard_data.json');
         return res.json();
