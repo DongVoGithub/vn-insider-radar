@@ -5,6 +5,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import requests
 
 CACHE_FILE = Path("data/insider_trades.json")
 OUTPUT_FILE = Path("public/data/dashboard_data.json")
@@ -21,29 +22,92 @@ def classify_entity(name: str, role: str) -> str:
     return "ORGANIZATION" if any(kw in text for kw in ORG_KEYWORDS) else "INDIVIDUAL"
 
 
+def _format_ohlcv(df: pd.DataFrame) -> pd.DataFrame:
+    for col in ["open", "high", "low", "close"]:
+        df[col] = pd.to_numeric(df[col], errors="coerce")
+    if df["close"].median() < 1000:
+        for col in ["open", "high", "low", "close"]:
+            df[col] = df[col] * 1000.0
+    df["volume"] = pd.to_numeric(df["volume"], errors="coerce").fillna(0)
+    df = df.dropna(subset=["close"]).sort_values("time").drop_duplicates("time")
+    return df[["time", "open", "high", "low", "close", "volume"]].reset_index(drop=True)
+
+
 def fetch_stock_history(ticker: str, start_date: str, end_date: str) -> pd.DataFrame:
+    """Lấy giá lịch sử thực tế đã điều chỉnh từ DNSE -> VNDirect -> Yahoo Finance."""
+    start_ts = int(datetime.strptime(start_date, "%Y-%m-%d").timestamp())
+    end_ts = int(datetime.strptime(end_date, "%Y-%m-%d").timestamp()) + 86400
+    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"}
+
+    # Nguồn 1 & 2: API biểu đồ công khai của DNSE và VNDirect
+    udf_sources = [
+        (
+            "DNSE",
+            "https://services.entrade.com.vn/chart-api/v2/ohlcs/stock",
+            {"from": start_ts, "to": end_ts, "symbol": ticker, "resolution": "1D"},
+        ),
+        (
+            "VNDirect",
+            "https://dchart-api.vndirect.com.vn/dchart/history",
+            {"from": start_ts, "to": end_ts, "symbol": ticker, "resolution": "D"},
+        ),
+    ]
+
+    for name, url, params in udf_sources:
+        try:
+            resp = requests.get(url, params=params, headers=headers, timeout=15)
+            if resp.status_code == 200:
+                data = resp.json()
+                if data.get("t") and data.get("c"):
+                    df = pd.DataFrame(
+                        {
+                            "time": (pd.to_datetime(data["t"], unit="s") + pd.Timedelta(hours=7)).strftime("%Y-%m-%d"),
+                            "open": data["o"],
+                            "high": data["h"],
+                            "low": data["l"],
+                            "close": data["c"],
+                            "volume": data["v"],
+                        }
+                    )
+                    df = _format_ohlcv(df)
+                    if not df.empty:
+                        print(f"[INFO] {ticker}: Giá thật từ {name} ({len(df)} phiên, gần nhất: {df['close'].iloc[-1]:,.0f} VNĐ)")
+                        return df
+        except Exception as exc:
+            print(f"[WARN] {name} lỗi với {ticker}: {exc}")
+
+    # Nguồn 3: Yahoo Finance ({ticker}.VN) - luôn mở cho IP quốc tế của GitHub Actions
     try:
-        from vnstock import Vnstock
-
-        for source in ("VCI", "TCBS"):
-            try:
-                stock = Vnstock().stock(symbol=ticker, source=source)
-                df = stock.quote.history(start=start_date, end=end_date, interval="1D")
-                if df is not None and not df.empty:
-                    df = df.copy()
-                    df["time"] = pd.to_datetime(df["time"]).dt.strftime("%Y-%m-%d")
-                    for col in ["open", "high", "low", "close"]:
-                        df[col] = pd.to_numeric(df[col], errors="coerce")
-                        if df[col].median() < 1000:
-                            df[col] = df[col] * 1000.0
-                    df["volume"] = pd.to_numeric(df["volume"], errors="coerce").fillna(0)
-                    df = df.dropna(subset=["close"]).sort_values("time").drop_duplicates("time")
-                    return df[["time", "open", "high", "low", "close", "volume"]].reset_index(drop=True)
-            except Exception as inner_err:
-                print(f"[WARN] vnstock ({source}) lỗi với {ticker}: {inner_err}")
+        yf_url = f"https://query1.finance.yahoo.com/v8/finance/chart/{ticker}.VN"
+        resp = requests.get(
+            yf_url,
+            params={"period1": start_ts, "period2": end_ts, "interval": "1d"},
+            headers=headers,
+            timeout=15,
+        )
+        if resp.status_code == 200:
+            res = resp.json()["chart"]["result"][0]
+            ts_list = res.get("timestamp", [])
+            quote = res["indicators"]["quote"][0]
+            if ts_list and quote.get("close"):
+                df = pd.DataFrame(
+                    {
+                        "time": (pd.to_datetime(ts_list, unit="s") + pd.Timedelta(hours=7)).strftime("%Y-%m-%d"),
+                        "open": quote["open"],
+                        "high": quote["high"],
+                        "low": quote["low"],
+                        "close": quote["close"],
+                        "volume": quote["volume"],
+                    }
+                )
+                df = _format_ohlcv(df)
+                if not df.empty:
+                    print(f"[INFO] {ticker}: Giá thật từ Yahoo Finance ({len(df)} phiên, gần nhất: {df['close'].iloc[-1]:,.0f} VNĐ)")
+                    return df
     except Exception as exc:
-        print(f"[WARN] Không thể khởi tạo vnstock cho {ticker}: {exc}")
+        print(f"[WARN] Yahoo Finance lỗi với {ticker}: {exc}")
 
+    print(f"[WARN] Tất cả nguồn giá thật đều lỗi cho {ticker}, tạm dùng giá mô phỏng.")
     return generate_synthetic_prices(ticker, start_date, end_date)
 
 
