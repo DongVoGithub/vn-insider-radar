@@ -1,11 +1,31 @@
 [
   {
+    "id": "VHM_Quỹ PYN Elite Fund_2026-12-30_BUY_1500000",
+    "ticker": "VHM",
+    "investor_name": "Quỹ PYN Elite Fund",
+    "role": "Cổ đông lớn / Tổ chức",
+    "trade_type": "BUY",
+    "executed_volume": 1500000,
+    "end_date": "2026-12-30",
+    "status": "COMPLETED"
+  },
+  {
     "id": "VHM_Quỹ PYN Elite Fund_2026-12-29_BUY_1500000",
     "ticker": "VHM",
     "investor_name": "Quỹ PYN Elite Fund",
     "role": "Cổ đông lớn / Tổ chức",
     "trade_type": "BUY",
     "executed_volume": 1500000,
+    "end_date": "2026-12-29",
+    "status": "COMPLETED"
+  },
+  {
+    "id": "SSI_Công ty TNHH Đầu tư NDH_2026-12-29_BUY_1000000",
+    "ticker": "SSI",
+    "investor_name": "Công ty TNHH Đầu tư NDH",
+    "role": "Tổ chức liên quan Chủ tịch",
+    "trade_type": "BUY",
+    "executed_volume": 1000000,
     "end_date": "2026-12-29",
     "status": "COMPLETED"
   },
@@ -26,6 +46,16 @@
     "role": "Tổ chức liên quan Chủ tịch",
     "trade_type": "BUY",
     "executed_volume": 1000000,
+    "end_date": "2026-12-28",
+    "status": "COMPLETED"
+  },
+  {
+    "id": "HPG_Dragon Capital (Amersham Industries)_2026-12-28_BUY_1800000",
+    "ticker": "HPG",
+    "investor_name": "Dragon Capital (Amersham Industries)",
+    "role": "Cổ đông lớn / Tổ chức",
+    "trade_type": "BUY",
+    "executed_volume": 1800000,
     "end_date": "2026-12-28",
     "status": "COMPLETED"
   },
@@ -70,6 +100,16 @@
     "status": "COMPLETED"
   },
   {
+    "id": "TCB_Hồ Anh Minh_2026-12-25_BUY_1200000",
+    "ticker": "TCB",
+    "investor_name": "Hồ Anh Minh",
+    "role": "Người liên quan Chủ tịch",
+    "trade_type": "BUY",
+    "executed_volume": 1200000,
+    "end_date": "2026-12-25",
+    "status": "COMPLETED"
+  },
+  {
     "id": "MWG_Nguyễn Đức Tài_2026-12-24_SELL_800000",
     "ticker": "MWG",
     "investor_name": "Nguyễn Đức Tài",
@@ -97,6 +137,16 @@
     "trade_type": "BUY",
     "executed_volume": 1200000,
     "end_date": "2026-12-23",
+    "status": "COMPLETED"
+  },
+  {
+    "id": "SSI_Công ty TNHH Đầu tư NDH_2026-10-27_SELL_1800000",
+    "ticker": "SSI",
+    "investor_name": "Công ty TNHH Đầu tư NDH",
+    "role": "Tổ chức liên quan Chủ tịch",
+    "trade_type": "SELL",
+    "executed_volume": 1800000,
+    "end_date": "2026-10-27",
     "status": "COMPLETED"
   },
   {
@@ -140,6 +190,16 @@
     "status": "COMPLETED"
   },
   {
+    "id": "MWG_Quỹ Đầu tư Arisaig Asia_2026-10-12_SELL_1900000",
+    "ticker": "MWG",
+    "investor_name": "Quỹ Đầu tư Arisaig Asia",
+    "role": "Cổ đông lớn / Tổ chức",
+    "trade_type": "SELL",
+    "executed_volume": 1900000,
+    "end_date": "2026-10-12",
+    "status": "COMPLETED"
+  },
+  {
     "id": "MWG_Quỹ Đầu tư Arisaig Asia_2026-10-09_SELL_1900000",
     "ticker": "MWG",
     "investor_name": "Quỹ Đầu tư Arisaig Asia",
@@ -180,6 +240,16 @@
     "status": "COMPLETED"
   },
   {
+    "id": "VHM_Công ty CP Đầu tư Việt Nam_2026-09-02_SELL_3200000",
+    "ticker": "VHM",
+    "investor_name": "Công ty CP Đầu tư Việt Nam",
+    "role": "Tổ chức liên quan",
+    "trade_type": "SELL",
+    "executed_volume": 3200000,
+    "end_date": "2026-09-02",
+    "status": "COMPLETED"
+  },
+  {
     "id": "VHM_Công ty CP Đầu tư Việt Nam_2026-09-01_SELL_3200000",
     "ticker": "VHM",
     "investor_name": "Công ty CP Đầu tư Việt Nam",
@@ -210,6 +280,16 @@
     "status": "COMPLETED"
   },
   {
+    "id": "VHM_Quỹ PYN Elite Fund_2026-08-03_BUY_2200000",
+    "ticker": "VHM",
+    "investor_name": "Quỹ PYN Elite Fund",
+    "role": "Cổ đông lớn / Tổ chức",
+    "trade_type": "BUY",
+    "executed_volume": 2200000,
+    "end_date": "2026-08-03",
+    "status": "COMPLETED"
+  },
+  {
     "id": "VHM_Quỹ PYN Elite Fund_2026-07-31_BUY_2200000",
     "ticker": "VHM",
     "investor_name": "Quỹ PYN Elite Fund",
@@ -217,6 +297,16 @@
     "trade_type": "BUY",
     "executed_volume": 2200000,
     "end_date": "2026-07-31",
+    "status": "COMPLETED"
+  },
+  {
+    "id": "FPT_Trương Gia Bình_2026-07-24_BUY_350000",
+    "ticker": "FPT",
+    "investor_name": "Trương Gia Bình",
+    "role": "Chủ tịch HĐQT",
+    "trade_type": "BUY",
+    "executed_volume": 350000,
+    "end_date": "2026-07-24",
     "status": "COMPLETED"
   },
   {
@@ -240,6 +330,16 @@
     "status": "COMPLETED"
   },
   {
+    "id": "TCB_Hồ Anh Minh_2026-07-14_BUY_3000000",
+    "ticker": "TCB",
+    "investor_name": "Hồ Anh Minh",
+    "role": "Người liên quan Chủ tịch",
+    "trade_type": "BUY",
+    "executed_volume": 3000000,
+    "end_date": "2026-07-14",
+    "status": "COMPLETED"
+  },
+  {
     "id": "TCB_Hồ Anh Minh_2026-07-13_BUY_3000000",
     "ticker": "TCB",
     "investor_name": "Hồ Anh Minh",
@@ -257,6 +357,16 @@
     "trade_type": "BUY",
     "executed_volume": 3000000,
     "end_date": "2026-07-10",
+    "status": "COMPLETED"
+  },
+  {
+    "id": "SSI_Công ty TNHH Đầu tư NDH_2026-06-24_BUY_2500000",
+    "ticker": "SSI",
+    "investor_name": "Công ty TNHH Đầu tư NDH",
+    "role": "Tổ chức liên quan Chủ tịch",
+    "trade_type": "BUY",
+    "executed_volume": 2500000,
+    "end_date": "2026-06-24",
     "status": "COMPLETED"
   },
   {
@@ -280,6 +390,16 @@
     "status": "COMPLETED"
   },
   {
+    "id": "SSI_Nguyễn Duy Hưng_2026-06-04_BUY_1200000",
+    "ticker": "SSI",
+    "investor_name": "Nguyễn Duy Hưng",
+    "role": "Chủ tịch HĐQT",
+    "trade_type": "BUY",
+    "executed_volume": 1200000,
+    "end_date": "2026-06-04",
+    "status": "COMPLETED"
+  },
+  {
     "id": "SSI_Nguyễn Duy Hưng_2026-06-03_BUY_1200000",
     "ticker": "SSI",
     "investor_name": "Nguyễn Duy Hưng",
@@ -300,6 +420,16 @@
     "status": "COMPLETED"
   },
   {
+    "id": "FPT_Nguyễn Văn Khoa_2026-05-25_BUY_180000",
+    "ticker": "FPT",
+    "investor_name": "Nguyễn Văn Khoa",
+    "role": "Tổng Giám đốc",
+    "trade_type": "BUY",
+    "executed_volume": 180000,
+    "end_date": "2026-05-25",
+    "status": "COMPLETED"
+  },
+  {
     "id": "FPT_Nguyễn Văn Khoa_2026-05-22_BUY_180000",
     "ticker": "FPT",
     "investor_name": "Nguyễn Văn Khoa",
@@ -307,6 +437,16 @@
     "trade_type": "BUY",
     "executed_volume": 180000,
     "end_date": "2026-05-22",
+    "status": "COMPLETED"
+  },
+  {
+    "id": "VHM_Công ty CP Đầu tư Việt Nam_2026-05-15_SELL_4000000",
+    "ticker": "VHM",
+    "investor_name": "Công ty CP Đầu tư Việt Nam",
+    "role": "Tổ chức liên quan",
+    "trade_type": "SELL",
+    "executed_volume": 4000000,
+    "end_date": "2026-05-15",
     "status": "COMPLETED"
   },
   {
@@ -327,6 +467,16 @@
     "trade_type": "SELL",
     "executed_volume": 4000000,
     "end_date": "2026-05-13",
+    "status": "COMPLETED"
+  },
+  {
+    "id": "HPG_Dragon Capital (Amersham Industries)_2026-05-05_BUY_3500000",
+    "ticker": "HPG",
+    "investor_name": "Dragon Capital (Amersham Industries)",
+    "role": "Cổ đông lớn / Tổ chức",
+    "trade_type": "BUY",
+    "executed_volume": 3500000,
+    "end_date": "2026-05-05",
     "status": "COMPLETED"
   },
   {
@@ -370,6 +520,16 @@
     "status": "COMPLETED"
   },
   {
+    "id": "MWG_Quỹ Đầu tư Arisaig Asia_2026-04-15_BUY_2400000",
+    "ticker": "MWG",
+    "investor_name": "Quỹ Đầu tư Arisaig Asia",
+    "role": "Cổ đông lớn / Tổ chức",
+    "trade_type": "BUY",
+    "executed_volume": 2400000,
+    "end_date": "2026-04-15",
+    "status": "COMPLETED"
+  },
+  {
     "id": "MWG_Quỹ Đầu tư Arisaig Asia_2026-04-14_BUY_2400000",
     "ticker": "MWG",
     "investor_name": "Quỹ Đầu tư Arisaig Asia",
@@ -400,6 +560,16 @@
     "status": "COMPLETED"
   },
   {
+    "id": "FPT_Trương Gia Bình_2026-03-26_BUY_500000",
+    "ticker": "FPT",
+    "investor_name": "Trương Gia Bình",
+    "role": "Chủ tịch HĐQT",
+    "trade_type": "BUY",
+    "executed_volume": 500000,
+    "end_date": "2026-03-26",
+    "status": "COMPLETED"
+  },
+  {
     "id": "FPT_Trương Gia Bình_2026-03-25_BUY_500000",
     "ticker": "FPT",
     "investor_name": "Trương Gia Bình",
@@ -417,6 +587,16 @@
     "trade_type": "BUY",
     "executed_volume": 500000,
     "end_date": "2026-03-24",
+    "status": "COMPLETED"
+  },
+  {
+    "id": "MWG_Nguyễn Đức Tài_2026-03-06_BUY_500000",
+    "ticker": "MWG",
+    "investor_name": "Nguyễn Đức Tài",
+    "role": "Chủ tịch HĐQT",
+    "trade_type": "BUY",
+    "executed_volume": 500000,
+    "end_date": "2026-03-06",
     "status": "COMPLETED"
   },
   {
